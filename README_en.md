@@ -2,7 +2,7 @@
 
 [简体中文](./README.md) | [English](./README_en.md)
 
-An AI-assisted trading research and controlled-execution framework for MetaTrader 4.
+AI Trader for MT4 is a Python prototype for MetaTrader 4 research, covering market analysis, trading signals, risk checks, and controlled execution.
 
 The project combines market-data tools, strategy configuration, risk rules, signal lifecycle, MT4 communication, and LLM-assisted analysis in a traceable desktop application. The design keeps the model inside explicit tool and risk boundaries instead of granting unconstrained trading authority.
 
