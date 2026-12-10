@@ -213,13 +213,15 @@ python tests/test_integration_suite.py
 - [Toki Finance Daily · 财经日报](https://github.com/TokiQuantLab/toki-finance-daily) — 财经新闻、经济日历与市场数据，整理成日报长图和研究网页。
 - [TokiQuantLab EA · MT5 交易助手](https://github.com/TokiQuantLab/toki-mt5-trading-assistant) — 在 MT5 图表上绘图、分批挂单和管理仓位，提供模拟账户体验版。
 
-## 联系我
+## 联系作者
 
-如果这个项目对你有帮助，欢迎点个 Star。你也可以微信找我，聊聊你在用 MT4 做什么，或者想一起做什么样的交易工具。
+如果你也对这个项目感兴趣，欢迎为它点亮一颗 Star。你的支持是我继续更新的动力。
 
-微信二维码在下面。也可以从 [TokiQuantLab 主页](https://github.com/TokiQuantLab) 找到邮箱和其他联系方式。
+如果你想进一步了解项目、有使用反馈，或希望探讨合作，欢迎扫描下方二维码联系我。
 
 <p><a href="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/wechat-qr.png"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/wechat-qr.png" alt="TokiQuantLab 专用微信二维码，点击查看原图" width="220"></a></p>
+
+[其他联系方式](https://github.com/TokiQuantLab)
 
 ## 许可证
 

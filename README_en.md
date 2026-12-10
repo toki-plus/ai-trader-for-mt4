@@ -213,13 +213,15 @@ I share my latest MT5 tools and market research at [TokiQuantLab](https://github
 - [Toki Finance Daily](https://github.com/TokiQuantLab/toki-finance-daily) — A daily market brief with financial news, economic events, and technical data.
 - [TokiQuantLab EA](https://github.com/TokiQuantLab/toki-mt5-trading-assistant) — An MT5 workspace for charting, batch orders, and position management, with a demo-account edition.
 
-## Get in touch
+## Contact
 
-If this project helped you, I’d appreciate a star. Feel free to reach out on WeChat to tell me what you’re building with MT4 or talk about working together.
+If you’re interested in this project, consider giving it a star. Your support encourages me to keep improving it.
 
-My WeChat code is below. You’ll also find my email and other ways to reach me on the [TokiQuantLab profile](https://github.com/TokiQuantLab).
+Scan the WeChat QR code below if you’d like to learn more, share feedback, or discuss a collaboration.
 
 <p><a href="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/wechat-qr.png"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/wechat-qr.png" alt="TokiQuantLab WeChat QR code, open to view full size" width="220"></a></p>
+
+[More contact options](https://github.com/TokiQuantLab)
 
 ## License
 
