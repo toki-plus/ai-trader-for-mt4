@@ -6,6 +6,23 @@
 
 仓库提供 Python 侧源码和编译好的 MT4 桥接 EA，也保留历史 Windows 发行包。
 
+[项目背景](#项目背景) · [界面截图](#界面与操作演示) · [操作说明](#按界面和流程使用) · [快速开始](#快速开始) · [联系作者](#联系作者)
+
+## 项目背景
+
+直接把行情数据交给大模型并生成交易指令，存在几个明显问题：
+
+- 模型可能缺少账户、持仓或市场状态
+- 自然语言输出难以稳定映射为执行动作
+- 风险规则可能在多轮分析中被忽略
+- 订单状态、异常和历史决策缺少可追踪记录
+
+本项目将交易相关能力拆分为结构化工具，并使用流程、状态管理和确定性校验控制执行边界。
+
+## 适用人群
+
+正在学习 MT4 自动化交易，想在模拟账户里观察行情、规则、风控和执行反馈怎样连在一起的交易者与开发者。
+
 ## 实际使用示例
 
 在模拟账户观察一轮分析。先看程序拿到了哪些行情和仓位，再看规则允许什么操作，最后通过日志和订单列表核对实际结果。
@@ -41,78 +58,6 @@
   <br>
   <em>整体运行演示。</em>
 </p>
-
-## 快速开始
-
-### 环境要求
-
-- Windows（MetaTrader 4 主要为 Windows 平台）
-- MetaTrader 4 终端
-- Python 3.8+（开发者版）
-- 至少一个受支持的 LLM API Key（OpenAI / DeepSeek / Moonshot）；Jina API Key 可选，用于新闻检索
-
-### 方式一：直接运行（免 Python 环境）
-
-1. 从 [Releases 页面](https://github.com/toki-plus/ai-trader-for-mt4/releases)下载最新 `AI-Trader-For-MT4.zip` 并解压。
-2. 将解压目录中的 `MQL4/Experts/AI_Trader_for_MT4.mq4` 复制到 MT4 数据目录的 `MQL4/Experts/`，在 MT4 导航器中刷新 EA 列表并拖拽到图表上，勾选"允许 DLL 导入"与"允许实时自动交易"。
-3. 复制 `.env.example` 为 `.env`，填入 API 密钥；**关键**：将 `MT4_DATA_PATH` 设置为 MT4 数据文件夹下 `MQL4/Files` 目录的绝对路径。
-4. 双击 `AI-Trader-For-MT4.exe` 启动。
-
-### 方式二：从源码运行（开发者）
-
-```bash
-git clone https://github.com/toki-plus/ai-trader-for-mt4.git
-cd ai-trader-for-mt4
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-copy .env.example .env
-```
-
-EA 安装与 `.env` 配置同方式一的第 2、3 步，然后：
-
-```bash
-python main.py
-```
-
-### 基本使用
-
-1. 确认 MT4 终端运行中且 EA 已在图表上激活（图表右上角出现笑脸图标），启动 Python 主程序，GUI 左上角连接状态变为绿色 "Connected"。
-2. 在 GUI 中选择 AI 模型与策略档案（如 `15-Minute` 对应日内节奏，`4-Hour` 对应波段节奏）。
-3. 点击 **RUN** 开始周期性分析与决策；在 "Logs" 区域观察完整思考过程，在 "MT4 Open Positions" 区域同步查看持仓；点击 **STOP** 后 AI 完成当前循环即安全停止。
-
-## 项目背景
-
-直接把行情数据交给大模型并生成交易指令，存在几个明显问题：
-
-- 模型可能缺少账户、持仓或市场状态
-- 自然语言输出难以稳定映射为执行动作
-- 风险规则可能在多轮分析中被忽略
-- 订单状态、异常和历史决策缺少可追踪记录
-
-本项目将交易相关能力拆分为结构化工具，并使用流程、状态管理和确定性校验控制执行边界。
-
-## 设计目标
-
-- 为模型提供结构化而非零散的交易上下文
-- 将只读分析、候选计划和实际执行分开
-- 使用确定性规则检查仓位、止损、订单状态和重复操作
-- 保留分析、工具调用、信号与执行日志
-- 支持策略配置和模型提供方切换（OpenAI / DeepSeek / Moonshot 等）
-
-## 系统架构
-
-```text
-MetaTrader 4
-    <-> File-based bridge / compiled EA
-        <-> Python application
-            -> Market data tools
-            -> Portfolio and order tools
-            -> Strategy and risk configuration
-            -> LLM-assisted agent
-            -> Signal and execution workflows
-            -> Structured logs and local database
-```
 
 ## 主要模块
 
@@ -154,6 +99,59 @@ MetaTrader 4
 - 基于 PyQt5 + qasync（PyQt 与 asyncio 结合）构建不卡顿的桌面界面，集中展示账户净值、持仓列表、AI 状态与思考日志。
 - GUI 内可切换模型与策略档案、管理 API 密钥；集成 pyqtgraph，双击持仓即可调出对应品种的 K 线图。
 
+## 按界面和流程使用
+
+### 先确认桥接与配置
+
+应用的连接区显示 MT4 数据目录和连接状态。API 和策略区分别设置模型与策略配置。先在模拟账户确认连接，再核对要分析的品种和策略参数。
+
+### 读懂一次分析日志
+
+日志里可以对照程序读到了哪些行情、仓位和风险上下文，策略允许哪些动作，以及当轮有没有发出执行请求。信号、执行请求和终端反馈分别核对，便于定位是哪一步没有发生。
+
+### 从持仓回到图表
+
+持仓表适合核对品种、方向、手数和目标。双击持仓可打开该仓位的图表视图，把日志里的判断放回当时的价格结构里看。以终端的订单状态作为实际成交依据。
+
+## 快速开始
+
+### 环境要求
+
+- Windows（MetaTrader 4 主要为 Windows 平台）
+- MetaTrader 4 终端
+- Python 3.8+（开发者版）
+- 至少一个受支持的 LLM API Key（OpenAI / DeepSeek / Moonshot）；Jina API Key 可选，用于新闻检索
+
+### 方式一：直接运行（免 Python 环境）
+
+1. 从 [Releases 页面](https://github.com/toki-plus/ai-trader-for-mt4/releases)下载最新 `AI-Trader-For-MT4.zip` 并解压。
+2. 将解压目录中的 `MQL4/Experts/AI_Trader_for_MT4.mq4` 复制到 MT4 数据目录的 `MQL4/Experts/`，在 MT4 导航器中刷新 EA 列表并拖拽到图表上，勾选"允许 DLL 导入"与"允许实时自动交易"。
+3. 复制 `.env.example` 为 `.env`，填入 API 密钥；**关键**：将 `MT4_DATA_PATH` 设置为 MT4 数据文件夹下 `MQL4/Files` 目录的绝对路径。
+4. 双击 `AI-Trader-For-MT4.exe` 启动。
+
+### 方式二：从源码运行（开发者）
+
+```bash
+git clone https://github.com/toki-plus/ai-trader-for-mt4.git
+cd ai-trader-for-mt4
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+copy .env.example .env
+```
+
+EA 安装与 `.env` 配置同方式一的第 2、3 步，然后：
+
+```bash
+python main.py
+```
+
+### 基本使用
+
+1. 确认 MT4 终端运行中且 EA 已在图表上激活（图表右上角出现笑脸图标），启动 Python 主程序，GUI 左上角连接状态变为绿色 "Connected"。
+2. 在 GUI 中选择 AI 模型与策略档案（如 `15-Minute` 对应日内节奏，`4-Hour` 对应波段节奏）。
+3. 点击 **RUN** 开始周期性分析与决策；在 "Logs" 区域观察完整思考过程，在 "MT4 Open Positions" 区域同步查看持仓；点击 **STOP** 后 AI 完成当前循环即安全停止。
+
 ## 工作流程
 
 ```text
@@ -165,6 +163,28 @@ Market and account state
     -> Controlled execution
     -> Position management
     -> Logs and review
+```
+
+## 设计目标
+
+- 为模型提供结构化而非零散的交易上下文
+- 将只读分析、候选计划和实际执行分开
+- 使用确定性规则检查仓位、止损、订单状态和重复操作
+- 保留分析、工具调用、信号与执行日志
+- 支持策略配置和模型提供方切换（OpenAI / DeepSeek / Moonshot 等）
+
+## 系统架构
+
+```text
+MetaTrader 4
+    <-> File-based bridge / compiled EA
+        <-> Python application
+            -> Market data tools
+            -> Portfolio and order tools
+            -> Strategy and risk configuration
+            -> LLM-assisted agent
+            -> Signal and execution workflows
+            -> Structured logs and local database
 ```
 
 ## 验证建议

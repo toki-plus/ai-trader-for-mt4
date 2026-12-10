@@ -6,6 +6,23 @@ See the MT4 connection, trading rules, positions, and AI analysis log in one des
 
 The repository includes Python source and a compiled MT4 bridge EA. A historical Windows release is also available.
 
+[Background](#problem-context) · [Screenshots](#screenshots-and-demo) · [Workflow](#using-the-interface-and-workflow) · [Quick start](#quick-start) · [Contact](#contact)
+
+## Problem Context
+
+Sending market data directly to an LLM and converting the response into an order creates several risks:
+
+- The model may lack account, position, or market context
+- Natural-language output does not map reliably to execution actions
+- Risk rules can be lost across multiple reasoning cycles
+- Order state, exceptions, and historical decisions may not be traceable
+
+This project exposes trading capabilities as structured tools and controls execution through workflows, state management, and deterministic validation.
+
+## Who it is for
+
+Traders and developers learning MT4 automation who want to observe how quotes, strategy rules, risk controls, and execution reports fit together in a demo account.
+
 ## Example workflow
 
 In a demo account, observe one analysis cycle. See what market and position data the app reads, which actions its rules permit, and what actually happened in the log and order list.
@@ -41,78 +58,6 @@ In a demo account, observe one analysis cycle. See what market and position data
   <br>
   <em>Overall runtime demo.</em>
 </p>
-
-## Quick Start
-
-### Requirements
-
-- Windows (MetaTrader 4 is primarily a Windows platform)
-- MetaTrader 4 terminal
-- Python 3.8+ (for running from source)
-- At least one supported LLM API key (OpenAI / DeepSeek / Moonshot); a Jina API key is optional for news retrieval
-
-### Option 1: Run the Pre-built Package (no Python setup)
-
-1. Download the latest `AI-Trader-For-MT4.zip` from the [Releases page](https://github.com/toki-plus/ai-trader-for-mt4/releases) and extract it.
-2. Copy `MQL4/Experts/AI_Trader_for_MT4.mq4` from the extracted folder into `MQL4/Experts/` under the MT4 data directory, refresh Expert Advisors in the Navigator, drag the EA onto a chart, and enable "Allow DLL imports" and "Allow live trading".
-3. Copy `.env.example` to `.env` and fill in your API keys. **Critical:** set `MT4_DATA_PATH` to the absolute path of the `MQL4/Files` directory inside the MT4 data folder.
-4. Double-click `AI-Trader-For-MT4.exe` to launch.
-
-### Option 2: Run from Source (developers)
-
-```bash
-git clone https://github.com/toki-plus/ai-trader-for-mt4.git
-cd ai-trader-for-mt4
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-copy .env.example .env
-```
-
-Install the EA and configure `.env` as in steps 2–3 of Option 1, then:
-
-```bash
-python main.py
-```
-
-### Basic Usage
-
-1. Make sure the MT4 terminal is running and the EA is active on a chart (smiley icon in the top-right corner). Start the Python application; the connection indicator in the GUI turns green ("Connected").
-2. Select an AI model and a strategy profile in the GUI (e.g., `15-Minute` for intraday cadence, `4-Hour` for swing cadence).
-3. Click **RUN** to start the periodic analysis and decision loop. Watch the full reasoning in the "Logs" area and live positions under "MT4 Open Positions". Click **STOP** and the AI finishes its current cycle before stopping safely.
-
-## Problem Context
-
-Sending market data directly to an LLM and converting the response into an order creates several risks:
-
-- The model may lack account, position, or market context
-- Natural-language output does not map reliably to execution actions
-- Risk rules can be lost across multiple reasoning cycles
-- Order state, exceptions, and historical decisions may not be traceable
-
-This project exposes trading capabilities as structured tools and controls execution through workflows, state management, and deterministic validation.
-
-## Design Goals
-
-- Provide structured rather than fragmented trading context
-- Separate read-only analysis, candidate plans, and execution
-- Validate position size, stops, order state, and duplicate actions with deterministic rules
-- Preserve analysis, tool-call, signal, and execution logs
-- Support configurable strategy profiles and model providers (OpenAI / DeepSeek / Moonshot, etc.)
-
-## Architecture
-
-```text
-MetaTrader 4
-    <-> File-based bridge / compiled EA
-        <-> Python application
-            -> Market data tools
-            -> Portfolio and order tools
-            -> Strategy and risk configuration
-            -> LLM-assisted agent
-            -> Signal and execution workflows
-            -> Structured logs and local database
-```
 
 ## Main Modules
 
@@ -154,6 +99,59 @@ Core technologies: Python, PyQt5, asynchronous tasks, LLM APIs, local state/data
 - Built with PyQt5 and qasync (bridging PyQt and asyncio) for a responsive desktop interface showing account equity, open positions, AI status, and thought logs.
 - Model and strategy-profile selection plus API-key management are available in the GUI; an integrated pyqtgraph chart viewer opens any symbol's candlestick chart by double-clicking a position.
 
+## Using the interface and workflow
+
+### Verify the bridge and configuration
+
+The connection panel shows the MT4 data folder and connection state. The API and strategy panels control the model and strategy profiles. Verify the connection on a demo account before selecting symbols and reviewing strategy settings.
+
+### Read one analysis cycle
+
+Use the log to see what market, position, and risk context was available, which actions the rules allowed, and whether an execution request was issued. Check the signal, request, and terminal result separately when tracing an action.
+
+### Open the chart from a position
+
+Use the positions table to check symbols, sides, volumes, and targets. Double-click a row to open a chart for that position and compare the logged decision with the price structure. The terminal is the source of record for actual execution.
+
+## Quick Start
+
+### Requirements
+
+- Windows (MetaTrader 4 is primarily a Windows platform)
+- MetaTrader 4 terminal
+- Python 3.8+ (for running from source)
+- At least one supported LLM API key (OpenAI / DeepSeek / Moonshot); a Jina API key is optional for news retrieval
+
+### Option 1: Run the Pre-built Package (no Python setup)
+
+1. Download the latest `AI-Trader-For-MT4.zip` from the [Releases page](https://github.com/toki-plus/ai-trader-for-mt4/releases) and extract it.
+2. Copy `MQL4/Experts/AI_Trader_for_MT4.mq4` from the extracted folder into `MQL4/Experts/` under the MT4 data directory, refresh Expert Advisors in the Navigator, drag the EA onto a chart, and enable "Allow DLL imports" and "Allow live trading".
+3. Copy `.env.example` to `.env` and fill in your API keys. **Critical:** set `MT4_DATA_PATH` to the absolute path of the `MQL4/Files` directory inside the MT4 data folder.
+4. Double-click `AI-Trader-For-MT4.exe` to launch.
+
+### Option 2: Run from Source (developers)
+
+```bash
+git clone https://github.com/toki-plus/ai-trader-for-mt4.git
+cd ai-trader-for-mt4
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+copy .env.example .env
+```
+
+Install the EA and configure `.env` as in steps 2–3 of Option 1, then:
+
+```bash
+python main.py
+```
+
+### Basic Usage
+
+1. Make sure the MT4 terminal is running and the EA is active on a chart (smiley icon in the top-right corner). Start the Python application; the connection indicator in the GUI turns green ("Connected").
+2. Select an AI model and a strategy profile in the GUI (e.g., `15-Minute` for intraday cadence, `4-Hour` for swing cadence).
+3. Click **RUN** to start the periodic analysis and decision loop. Watch the full reasoning in the "Logs" area and live positions under "MT4 Open Positions". Click **STOP** and the AI finishes its current cycle before stopping safely.
+
 ## Workflow
 
 ```text
@@ -165,6 +163,28 @@ Market and account state
     -> Controlled execution
     -> Position management
     -> Logs and review
+```
+
+## Design Goals
+
+- Provide structured rather than fragmented trading context
+- Separate read-only analysis, candidate plans, and execution
+- Validate position size, stops, order state, and duplicate actions with deterministic rules
+- Preserve analysis, tool-call, signal, and execution logs
+- Support configurable strategy profiles and model providers (OpenAI / DeepSeek / Moonshot, etc.)
+
+## Architecture
+
+```text
+MetaTrader 4
+    <-> File-based bridge / compiled EA
+        <-> Python application
+            -> Market data tools
+            -> Portfolio and order tools
+            -> Strategy and risk configuration
+            -> LLM-assisted agent
+            -> Signal and execution workflows
+            -> Structured logs and local database
 ```
 
 ## Validation Guidance
