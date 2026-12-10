@@ -42,6 +42,45 @@
   <em>整体运行演示。</em>
 </p>
 
+## 快速开始
+
+### 环境要求
+
+- Windows（MetaTrader 4 主要为 Windows 平台）
+- MetaTrader 4 终端
+- Python 3.8+（开发者版）
+- 至少一个受支持的 LLM API Key（OpenAI / DeepSeek / Moonshot）；Jina API Key 可选，用于新闻检索
+
+### 方式一：直接运行（免 Python 环境）
+
+1. 从 [Releases 页面](https://github.com/toki-plus/ai-trader-for-mt4/releases)下载最新 `AI-Trader-For-MT4.zip` 并解压。
+2. 将解压目录中的 `MQL4/Experts/AI_Trader_for_MT4.mq4` 复制到 MT4 数据目录的 `MQL4/Experts/`，在 MT4 导航器中刷新 EA 列表并拖拽到图表上，勾选"允许 DLL 导入"与"允许实时自动交易"。
+3. 复制 `.env.example` 为 `.env`，填入 API 密钥；**关键**：将 `MT4_DATA_PATH` 设置为 MT4 数据文件夹下 `MQL4/Files` 目录的绝对路径。
+4. 双击 `AI-Trader-For-MT4.exe` 启动。
+
+### 方式二：从源码运行（开发者）
+
+```bash
+git clone https://github.com/toki-plus/ai-trader-for-mt4.git
+cd ai-trader-for-mt4
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+copy .env.example .env
+```
+
+EA 安装与 `.env` 配置同方式一的第 2、3 步，然后：
+
+```bash
+python main.py
+```
+
+### 基本使用
+
+1. 确认 MT4 终端运行中且 EA 已在图表上激活（图表右上角出现笑脸图标），启动 Python 主程序，GUI 左上角连接状态变为绿色 "Connected"。
+2. 在 GUI 中选择 AI 模型与策略档案（如 `15-Minute` 对应日内节奏，`4-Hour` 对应波段节奏）。
+3. 点击 **RUN** 开始周期性分析与决策；在 "Logs" 区域观察完整思考过程，在 "MT4 Open Positions" 区域同步查看持仓；点击 **STOP** 后 AI 完成当前循环即安全停止。
+
 ## 项目背景
 
 直接把行情数据交给大模型并生成交易指令，存在几个明显问题：
@@ -128,45 +167,6 @@ Market and account state
     -> Logs and review
 ```
 
-## 快速开始
-
-### 环境要求
-
-- Windows（MetaTrader 4 主要为 Windows 平台）
-- MetaTrader 4 终端
-- Python 3.8+（开发者版）
-- 至少一个受支持的 LLM API Key（OpenAI / DeepSeek / Moonshot）；Jina API Key 可选，用于新闻检索
-
-### 方式一：直接运行（免 Python 环境）
-
-1. 从 [Releases 页面](https://github.com/toki-plus/ai-trader-for-mt4/releases)下载最新 `AI-Trader-For-MT4.zip` 并解压。
-2. 将解压目录中的 `MQL4/Experts/AI_Trader_for_MT4.mq4` 复制到 MT4 数据目录的 `MQL4/Experts/`，在 MT4 导航器中刷新 EA 列表并拖拽到图表上，勾选"允许 DLL 导入"与"允许实时自动交易"。
-3. 复制 `.env.example` 为 `.env`，填入 API 密钥；**关键**：将 `MT4_DATA_PATH` 设置为 MT4 数据文件夹下 `MQL4/Files` 目录的绝对路径。
-4. 双击 `AI-Trader-For-MT4.exe` 启动。
-
-### 方式二：从源码运行（开发者）
-
-```bash
-git clone https://github.com/toki-plus/ai-trader-for-mt4.git
-cd ai-trader-for-mt4
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-copy .env.example .env
-```
-
-EA 安装与 `.env` 配置同方式一的第 2、3 步，然后：
-
-```bash
-python main.py
-```
-
-### 基本使用
-
-1. 确认 MT4 终端运行中且 EA 已在图表上激活（图表右上角出现笑脸图标），启动 Python 主程序，GUI 左上角连接状态变为绿色 "Connected"。
-2. 在 GUI 中选择 AI 模型与策略档案（如 `15-Minute` 对应日内节奏，`4-Hour` 对应波段节奏）。
-3. 点击 **RUN** 开始周期性分析与决策；在 "Logs" 区域观察完整思考过程，在 "MT4 Open Positions" 区域同步查看持仓；点击 **STOP** 后 AI 完成当前循环即安全停止。
-
 ## 验证建议
 
 - 先在模拟账户和单一品种上验证连接、只读查询和日志。
@@ -206,14 +206,6 @@ python tests/test_integration_suite.py
 - [AB-Video-Deduplicator](https://github.com/toki-plus/AB-Video-Deduplicator) — 基于高帧率抽帧混合的视频再创作实验工具
 - [netease-downloader](https://github.com/toki-plus/netease-downloader) — 网易云音乐下载桌面应用：扫码登录、下载队列、ID3 元数据写入
 
-## License
-
-See [LICENSE](./LICENSE).
-
-## 收藏项目
-
-想留一份能拆开看行情、风控和执行日志的 MT4 原型，欢迎点个 Star。
-
 ## 金融与量化项目
 
 如果你还想了解我做的 MT5 交易工具和市场研究，可以查看我在 [TokiQuantLab](https://github.com/TokiQuantLab) 发布的项目。
@@ -221,8 +213,14 @@ See [LICENSE](./LICENSE).
 - [Toki Finance Daily · 财经日报](https://github.com/TokiQuantLab/toki-finance-daily) — 财经新闻、经济日历与市场数据，整理成日报长图和研究网页。
 - [TokiQuantLab EA · MT5 交易助手](https://github.com/TokiQuantLab/toki-mt5-trading-assistant) — 在 MT5 图表上绘图、分批挂单和管理仓位，提供模拟账户体验版。
 
-## 联系作者
+## 联系我
 
-想交流 MetaTrader、交易工具或量化研究，可以扫码添加 TokiQuantLab 的微信。[查看其他联系方式](https://github.com/TokiQuantLab)
+如果这个项目对你有帮助，欢迎点个 Star。你也可以微信找我，聊聊你在用 MT4 做什么，或者想一起做什么样的交易工具。
+
+微信二维码在下面。也可以从 [TokiQuantLab 主页](https://github.com/TokiQuantLab) 找到邮箱和其他联系方式。
 
 <p><a href="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/wechat-qr.png"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/wechat-qr.png" alt="TokiQuantLab 专用微信二维码，点击查看原图" width="220"></a></p>
+
+## 许可证
+
+详见仓库中的 [LICENSE](./LICENSE)。

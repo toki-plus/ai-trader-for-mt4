@@ -42,6 +42,45 @@ In a demo account, observe one analysis cycle. See what market and position data
   <em>Overall runtime demo.</em>
 </p>
 
+## Quick Start
+
+### Requirements
+
+- Windows (MetaTrader 4 is primarily a Windows platform)
+- MetaTrader 4 terminal
+- Python 3.8+ (for running from source)
+- At least one supported LLM API key (OpenAI / DeepSeek / Moonshot); a Jina API key is optional for news retrieval
+
+### Option 1: Run the Pre-built Package (no Python setup)
+
+1. Download the latest `AI-Trader-For-MT4.zip` from the [Releases page](https://github.com/toki-plus/ai-trader-for-mt4/releases) and extract it.
+2. Copy `MQL4/Experts/AI_Trader_for_MT4.mq4` from the extracted folder into `MQL4/Experts/` under the MT4 data directory, refresh Expert Advisors in the Navigator, drag the EA onto a chart, and enable "Allow DLL imports" and "Allow live trading".
+3. Copy `.env.example` to `.env` and fill in your API keys. **Critical:** set `MT4_DATA_PATH` to the absolute path of the `MQL4/Files` directory inside the MT4 data folder.
+4. Double-click `AI-Trader-For-MT4.exe` to launch.
+
+### Option 2: Run from Source (developers)
+
+```bash
+git clone https://github.com/toki-plus/ai-trader-for-mt4.git
+cd ai-trader-for-mt4
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+copy .env.example .env
+```
+
+Install the EA and configure `.env` as in steps 2–3 of Option 1, then:
+
+```bash
+python main.py
+```
+
+### Basic Usage
+
+1. Make sure the MT4 terminal is running and the EA is active on a chart (smiley icon in the top-right corner). Start the Python application; the connection indicator in the GUI turns green ("Connected").
+2. Select an AI model and a strategy profile in the GUI (e.g., `15-Minute` for intraday cadence, `4-Hour` for swing cadence).
+3. Click **RUN** to start the periodic analysis and decision loop. Watch the full reasoning in the "Logs" area and live positions under "MT4 Open Positions". Click **STOP** and the AI finishes its current cycle before stopping safely.
+
 ## Problem Context
 
 Sending market data directly to an LLM and converting the response into an order creates several risks:
@@ -128,45 +167,6 @@ Market and account state
     -> Logs and review
 ```
 
-## Quick Start
-
-### Requirements
-
-- Windows (MetaTrader 4 is primarily a Windows platform)
-- MetaTrader 4 terminal
-- Python 3.8+ (for running from source)
-- At least one supported LLM API key (OpenAI / DeepSeek / Moonshot); a Jina API key is optional for news retrieval
-
-### Option 1: Run the Pre-built Package (no Python setup)
-
-1. Download the latest `AI-Trader-For-MT4.zip` from the [Releases page](https://github.com/toki-plus/ai-trader-for-mt4/releases) and extract it.
-2. Copy `MQL4/Experts/AI_Trader_for_MT4.mq4` from the extracted folder into `MQL4/Experts/` under the MT4 data directory, refresh Expert Advisors in the Navigator, drag the EA onto a chart, and enable "Allow DLL imports" and "Allow live trading".
-3. Copy `.env.example` to `.env` and fill in your API keys. **Critical:** set `MT4_DATA_PATH` to the absolute path of the `MQL4/Files` directory inside the MT4 data folder.
-4. Double-click `AI-Trader-For-MT4.exe` to launch.
-
-### Option 2: Run from Source (developers)
-
-```bash
-git clone https://github.com/toki-plus/ai-trader-for-mt4.git
-cd ai-trader-for-mt4
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-copy .env.example .env
-```
-
-Install the EA and configure `.env` as in steps 2–3 of Option 1, then:
-
-```bash
-python main.py
-```
-
-### Basic Usage
-
-1. Make sure the MT4 terminal is running and the EA is active on a chart (smiley icon in the top-right corner). Start the Python application; the connection indicator in the GUI turns green ("Connected").
-2. Select an AI model and a strategy profile in the GUI (e.g., `15-Minute` for intraday cadence, `4-Hour` for swing cadence).
-3. Click **RUN** to start the periodic analysis and decision loop. Watch the full reasoning in the "Logs" area and live positions under "MT4 Open Positions". Click **STOP** and the AI finishes its current cycle before stopping safely.
-
 ## Validation Guidance
 
 - Begin with connectivity, read-only queries, and logging on a demo account and one symbol.
@@ -206,14 +206,6 @@ This project is intended for educational and research purposes only. Automated t
 - [AB-Video-Deduplicator](https://github.com/toki-plus/AB-Video-Deduplicator) — Experimental video re-creation tool based on high-frame-rate blending
 - [netease-downloader](https://github.com/toki-plus/netease-downloader) — Netease Cloud Music desktop downloader: QR login, queue, ID3 tagging
 
-## License
-
-See [LICENSE](./LICENSE).
-
-## Save this project
-
-Star the project if you want a reference for market data, risk checks, and execution logs on MT4.
-
 ## Finance and Quantitative Projects
 
 I share my latest MT5 tools and market research at [TokiQuantLab](https://github.com/TokiQuantLab).
@@ -221,8 +213,14 @@ I share my latest MT5 tools and market research at [TokiQuantLab](https://github
 - [Toki Finance Daily](https://github.com/TokiQuantLab/toki-finance-daily) — A daily market brief with financial news, economic events, and technical data.
 - [TokiQuantLab EA](https://github.com/TokiQuantLab/toki-mt5-trading-assistant) — An MT5 workspace for charting, batch orders, and position management, with a demo-account edition.
 
-## Contact Toki
+## Get in touch
 
-Scan the TokiQuantLab WeChat code to discuss MetaTrader, trading tools, or quantitative research. [More contact options](https://github.com/TokiQuantLab)
+If this project helped you, I’d appreciate a star. Feel free to reach out on WeChat to tell me what you’re building with MT4 or talk about working together.
+
+My WeChat code is below. You’ll also find my email and other ways to reach me on the [TokiQuantLab profile](https://github.com/TokiQuantLab).
 
 <p><a href="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/wechat-qr.png"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/wechat-qr.png" alt="TokiQuantLab WeChat QR code, open to view full size" width="220"></a></p>
+
+## License
+
+See [LICENSE](./LICENSE).
