@@ -239,7 +239,7 @@ If you’re interested in this project, consider giving it a star. Your support 
 
 Scan the WeChat QR code below if you’d like to learn more, share feedback, or discuss a collaboration.
 
-<p><a href="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/wechat-qr.png"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/wechat-qr.png" alt="TokiQuantLab WeChat QR code, open to view full size" width="220"></a></p>
+<p><a href="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/wechat-qr.png"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/wechat-qr.png" alt="TokiQuantLab WeChat contact QR code, select to view full size" width="220"></a></p>
 
 [More contact options](https://github.com/TokiQuantLab)
 
