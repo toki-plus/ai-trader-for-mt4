@@ -1,12 +1,46 @@
-# AI Trader for MT4
+# AI Trader for MT4 · A trading prototype with visible decisions and order state
 
-[简体中文](./README.md) | [English](./README_en.md)
+[简体中文](./README.md)
 
-AI Trader for MT4 is a Python prototype for MetaTrader 4 research, covering market analysis, trading signals, risk checks, and controlled execution.
+See the MT4 connection, trading rules, positions, and AI analysis log in one desktop app. The prototype shows how market reads, model analysis, risk checks, and recorded outcomes can work with a trading terminal.
 
-The project combines market-data tools, strategy configuration, risk rules, signal lifecycle, MT4 communication, and LLM-assisted analysis in a traceable desktop application. The design keeps the model inside explicit tool and risk boundaries instead of granting unconstrained trading authority.
+The repository includes Python source and a compiled MT4 bridge EA. A historical Windows release is also available.
 
-> This project is for software-engineering and quantitative-research purposes. It is not investment advice. Validate all automated behavior in demo and isolated environments first.
+## Example workflow
+
+In a demo account, observe one analysis cycle. See what market and position data the app reads, which actions its rules permit, and what actually happened in the log and order list.
+
+## Screenshots and demo
+
+<p align="center">
+  <img src="./images/cover_software_main.png" alt="Main interface" width="800"/>
+  <br>
+  <em>Main interface: AI agent configuration, strategy selection, account status, and live positions in one view.</em>
+</p>
+
+<p align="center">
+  <img src="./images/cover_software_chart.png" alt="Chart viewer" width="800"/>
+  <br>
+  <em>Built-in chart viewer: candlesticks, indicators, and patterns; double-click a position to open its chart.</em>
+</p>
+
+<p align="center">
+  <img src="./images/cover_software_log_01.png" alt="AI thought log (1)" width="800"/>
+  <br>
+  <em>AI thought log: the complete decision chain in real time.</em>
+</p>
+
+<p align="center">
+  <img src="./images/cover_software_log_02.png" alt="AI thought log (2)" width="800"/>
+  <br>
+  <em>AI thought log: every tool call and observation is traceable.</em>
+</p>
+
+<p align="center">
+  <img src="./images/cover_demo.png" alt="Application demo" width="800"/>
+  <br>
+  <em>Overall runtime demo.</em>
+</p>
 
 ## Problem Context
 
@@ -80,34 +114,6 @@ Core technologies: Python, PyQt5, asynchronous tasks, LLM APIs, local state/data
 
 - Built with PyQt5 and qasync (bridging PyQt and asyncio) for a responsive desktop interface showing account equity, open positions, AI status, and thought logs.
 - Model and strategy-profile selection plus API-key management are available in the GUI; an integrated pyqtgraph chart viewer opens any symbol's candlestick chart by double-clicking a position.
-
-## 📸 Screenshots
-
-<p align="center">
-  <img src="./images/cover_demo.png" alt="Application demo" width="800"/>
-  <br>
-  <em>Overall runtime demo.</em>
-</p>
-<p align="center">
-  <img src="./images/cover_software_main.png" alt="Main interface" width="800"/>
-  <br>
-  <em>Main interface: AI agent configuration, strategy selection, account status, and live positions in one view.</em>
-</p>
-<p align="center">
-  <img src="./images/cover_software_log_01.png" alt="AI thought log (1)" width="800"/>
-  <br>
-  <em>AI thought log: the complete decision chain in real time.</em>
-</p>
-<p align="center">
-  <img src="./images/cover_software_log_02.png" alt="AI thought log (2)" width="800"/>
-  <br>
-  <em>AI thought log: every tool call and observation is traceable.</em>
-</p>
-<p align="center">
-  <img src="./images/cover_software_chart.png" alt="Chart viewer" width="800"/>
-  <br>
-  <em>Built-in chart viewer: candlesticks, indicators, and patterns; double-click a position to open its chart.</em>
-</p>
 
 ## Workflow
 
@@ -204,6 +210,9 @@ This project is intended for educational and research purposes only. Automated t
 
 See [LICENSE](./LICENSE).
 
+## Save this project
+
+Star the project if you want a reference for market data, risk checks, and execution logs on MT4.
 
 ## Finance and Quantitative Projects
 
@@ -211,3 +220,9 @@ I share my latest MT5 tools and market research at [TokiQuantLab](https://github
 
 - [Toki Finance Daily](https://github.com/TokiQuantLab/toki-finance-daily) — A daily market brief with financial news, economic events, and technical data.
 - [TokiQuantLab EA](https://github.com/TokiQuantLab/toki-mt5-trading-assistant) — An MT5 workspace for charting, batch orders, and position management, with a demo-account edition.
+
+## Contact Toki
+
+Scan the TokiQuantLab WeChat code to discuss MetaTrader, trading tools, or quantitative research. [More contact options](https://github.com/TokiQuantLab)
+
+<p><a href="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/wechat-qr.png"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/wechat-qr.png" alt="TokiQuantLab WeChat QR code, open to view full size" width="220"></a></p>

@@ -1,12 +1,46 @@
-# AI Trader for MT4
+# AI Trader for MT4 · 看得见分析与订单状态的交易原型
 
-[简体中文](./README.md) | [English](./README_en.md)
+[English](./README_en.md)
 
-AI Trader for MT4 是面向 MetaTrader 4（MT4）的 Python 原型，用于研究行情分析、交易信号、风险检查和受控执行。
+在同一界面查看 MT4 的连接、交易规则、持仓和 AI 分析日志。这套原型把行情读取、模型分析、风险校验和结果记录串在一起，适合研究 AI 怎样和现有交易终端协作。
 
-项目将市场数据工具、策略配置、风险规则、信号生命周期、MT4 通信和大模型分析整合为可追踪的桌面应用。设计重点是让模型在明确工具和风险边界内工作，而不是将交易权限无约束地交给 AI。
+仓库提供 Python 侧源码和编译好的 MT4 桥接 EA，也保留历史 Windows 发行包。
 
-> 本项目用于软件工程与量化研究，不构成投资建议。任何自动化交易都应先在模拟账户和隔离环境中验证。
+## 实际使用示例
+
+在模拟账户观察一轮分析。先看程序拿到了哪些行情和仓位，再看规则允许什么操作，最后通过日志和订单列表核对实际结果。
+
+## 界面与操作演示
+
+<p align="center">
+  <img src="./images/cover_software_main.png" alt="软件主界面" width="800"/>
+  <br>
+  <em>主界面：AI 代理配置、策略选择、账户状态与实时持仓集中展示。</em>
+</p>
+
+<p align="center">
+  <img src="./images/cover_software_chart.png" alt="K 线图表查看器" width="800"/>
+  <br>
+  <em>内置 K 线图表查看器：支持查看 K 线、指标与形态，双击持仓即可快速打开。</em>
+</p>
+
+<p align="center">
+  <img src="./images/cover_software_log_01.png" alt="AI 思考日志（一）" width="800"/>
+  <br>
+  <em>AI 思考日志：实时展示完整的决策链。</em>
+</p>
+
+<p align="center">
+  <img src="./images/cover_software_log_02.png" alt="AI 思考日志（二）" width="800"/>
+  <br>
+  <em>AI 思考日志：工具调用与观察结果逐条可追踪。</em>
+</p>
+
+<p align="center">
+  <img src="./images/cover_demo.png" alt="软件运行演示" width="800"/>
+  <br>
+  <em>整体运行演示。</em>
+</p>
 
 ## 项目背景
 
@@ -80,34 +114,6 @@ MetaTrader 4
 
 - 基于 PyQt5 + qasync（PyQt 与 asyncio 结合）构建不卡顿的桌面界面，集中展示账户净值、持仓列表、AI 状态与思考日志。
 - GUI 内可切换模型与策略档案、管理 API 密钥；集成 pyqtgraph，双击持仓即可调出对应品种的 K 线图。
-
-## 📸 软件截图
-
-<p align="center">
-  <img src="./images/cover_demo.png" alt="软件运行演示" width="800"/>
-  <br>
-  <em>整体运行演示。</em>
-</p>
-<p align="center">
-  <img src="./images/cover_software_main.png" alt="软件主界面" width="800"/>
-  <br>
-  <em>主界面：AI 代理配置、策略选择、账户状态与实时持仓集中展示。</em>
-</p>
-<p align="center">
-  <img src="./images/cover_software_log_01.png" alt="AI 思考日志（一）" width="800"/>
-  <br>
-  <em>AI 思考日志：实时展示完整的决策链。</em>
-</p>
-<p align="center">
-  <img src="./images/cover_software_log_02.png" alt="AI 思考日志（二）" width="800"/>
-  <br>
-  <em>AI 思考日志：工具调用与观察结果逐条可追踪。</em>
-</p>
-<p align="center">
-  <img src="./images/cover_software_chart.png" alt="K 线图表查看器" width="800"/>
-  <br>
-  <em>内置 K 线图表查看器：支持查看 K 线、指标与形态，双击持仓即可快速打开。</em>
-</p>
 
 ## 工作流程
 
@@ -204,6 +210,9 @@ python tests/test_integration_suite.py
 
 See [LICENSE](./LICENSE).
 
+## 收藏项目
+
+想留一份能拆开看行情、风控和执行日志的 MT4 原型，欢迎点个 Star。
 
 ## 金融与量化项目
 
@@ -211,3 +220,9 @@ See [LICENSE](./LICENSE).
 
 - [Toki Finance Daily · 财经日报](https://github.com/TokiQuantLab/toki-finance-daily) — 财经新闻、经济日历与市场数据，整理成日报长图和研究网页。
 - [TokiQuantLab EA · MT5 交易助手](https://github.com/TokiQuantLab/toki-mt5-trading-assistant) — 在 MT5 图表上绘图、分批挂单和管理仓位，提供模拟账户体验版。
+
+## 联系作者
+
+想交流 MetaTrader、交易工具或量化研究，可以扫码添加 TokiQuantLab 的微信。[查看其他联系方式](https://github.com/TokiQuantLab)
+
+<p><a href="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/wechat-qr.png"><img src="https://raw.githubusercontent.com/TokiQuantLab/TokiQuantLab/main/assets/wechat-qr.png" alt="TokiQuantLab 专用微信二维码，点击查看原图" width="220"></a></p>
