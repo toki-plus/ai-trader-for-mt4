@@ -57,7 +57,7 @@ MetaTrader 4
 
 - AI 遵循类 ReAct（Reason + Act）模式，按 **`Prepare -> Scan -> Act -> Conclude`** 的标准流程循环，每一步都基于工具返回的结构化报告而非凭空推断。
 - `prompts.py` 中定义了系统级指令集：单笔与组合风险上限、持仓数量限制、信号分级（A/B/C 与"无交易"区间）、不同形态的入场细则，以及分批止盈与移动止损的利润阶梯管理。
-- 引入**相对价差成本（Relative Spread Cost）**概念，让 AI 按不同资产类别的价差百分比评估流动性，避开高交易成本品种。
+- 引入 **相对价差成本（Relative Spread Cost）** 概念，让 AI 按不同资产类别的价差百分比评估流动性，避开高交易成本品种。
 - AI 的每一步思考（Thought）、工具调用（Tool Calls）和观察（Observation）都完整记录并展示在 GUI 中，便于逐条复盘。
 
 ### 工作流驱动的二级工具系统
